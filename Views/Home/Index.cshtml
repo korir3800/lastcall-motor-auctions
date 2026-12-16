@@ -1,0 +1,116 @@
+﻿<!-- Views/Home/Index.cshtml -->
+@{
+    ViewData["Title"] = "Home - LastCall Motor Auctions";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4 mb-3">Welcome to LastCall Motor Auctions</h1>
+    <p class="lead mb-4">Nationwide vehicle auctions with certified inspections and insured logistics</p>
+
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <div class="input-group">
+                <input type="text" class="form-control form-control-lg" placeholder="Search vehicles, make, model, VIN...">
+                <button class="btn btn-primary btn-lg" type="button">
+                    <i class="fas fa-search me-1"></i> Search
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="/auction/browse" class="btn btn-primary btn-lg px-4">
+            <i class="fas fa-gavel me-2"></i> Browse Auctions
+        </a>
+        <a href="/auth/register" class="btn btn-outline-primary btn-lg px-4">
+            <i class="fas fa-user-plus me-2"></i> Start Selling
+        </a>
+    </div>
+</div>
+
+<!-- Trust Indicators -->
+<div class="row mb-5">
+    <div class="col-md-3 text-center">
+        <div class="p-3 border rounded">
+            <i class="fas fa-shield-alt fa-2x text-primary mb-3"></i>
+            <h5>Verified Inspections</h5>
+            <p class="small">Every vehicle professionally inspected</p>
+        </div>
+    </div>
+    <div class="col-md-3 text-center">
+        <div class="p-3 border rounded">
+            <i class="fas fa-truck fa-2x text-primary mb-3"></i>
+            <h5>Nationwide Shipping</h5>
+            <p class="small">Insured delivery across the country</p>
+        </div>
+    </div>
+    <div class="col-md-3 text-center">
+        <div class="p-3 border rounded">
+            <i class="fas fa-lock fa-2x text-primary mb-3"></i>
+            <h5>Secure Payments</h5>
+            <p class="small">Safe and protected transactions</p>
+        </div>
+    </div>
+    <div class="col-md-3 text-center">
+        <div class="p-3 border rounded">
+            <i class="fas fa-chart-line fa-2x text-primary mb-3"></i>
+            <h5>Market Insights</h5>
+            <p class="small">Real-time market value data</p>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Auctions -->
+@if (ViewData["FeaturedAuctions"] != null)
+{
+    <h3 class="mb-4">Featured Auctions</h3>
+    <div class="row">
+        @foreach (var auction in (dynamic)ViewData["FeaturedAuctions"])
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@auction.Vehicle?.Year @auction.Vehicle?.Make @auction.Vehicle?.Model</h5>
+                        <p class="card-text">
+                            <small class="text-muted">@auction.Vehicle?.Mileage.ToString("N0") miles</small><br>
+                            <strong>Current Bid: $@auction.CurrentBid.ToString("N2")</strong><br>
+                            <span class="badge bg-@(auction.Status == "Live" ? "success" : "warning")">@auction.Status</span>
+                        </p>
+                        <a href="/auction/detail/@auction.Id" class="btn btn-primary">View Auction</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<!-- How It Works -->
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="display-1 text-primary mb-3">1</div>
+                <h4>Register & Verify</h4>
+                <p>Create your account and complete verification to start bidding or selling.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="display-1 text-primary mb-3">2</div>
+                <h4>Browse or List</h4>
+                <p>Find your perfect vehicle or list yours with professional inspection.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="display-1 text-primary mb-3">3</div>
+                <h4>Bid & Win</h4>
+                <p>Participate in real-time auctions and arrange secure delivery.</p>
+            </div>
+        </div>
+    </div>
+</div>
